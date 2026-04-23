@@ -11,6 +11,7 @@ class Classroom extends Model
     protected $table = 'classes';
 
     protected $fillable = [
+        'class_id',
         'class_name',
         'table',
         'status',

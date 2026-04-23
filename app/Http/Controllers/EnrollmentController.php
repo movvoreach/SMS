@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Enrollment;
 use App\Models\ScheduleStudent;
+use App\Models\Student;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
@@ -27,6 +28,9 @@ class EnrollmentController extends Controller
         'student_id'  => $request->student_id,
         'schedule_id' => $request->schedule_id,
     ]);
+    Student::where('id', $request->student_id)->update([
+            'class_id' => $request->class_id,
+        ]);
 
     return back()->with('success', 'Student enrolled successfully');
 }

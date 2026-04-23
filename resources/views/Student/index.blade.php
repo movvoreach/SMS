@@ -3,316 +3,317 @@
 @section('title', 'Student Management')
 
 @push('styles')
-<style>
-    .content-wrapper,
-    .content-wrapper h1,
-    .content-wrapper h2,
-    .content-wrapper h3,
-    .content-wrapper p,
-    .content-wrapper span,
-    .content-wrapper table,
-    .content-wrapper th,
-    .content-wrapper td {
-        font-family: 'Battambang', sans-serif !important;
-    }
-</style>
+    <style>
+        .content-wrapper,
+        .content-wrapper h1,
+        .content-wrapper h2,
+        .content-wrapper h3,
+        .content-wrapper p,
+        .content-wrapper span,
+        .content-wrapper table,
+        .content-wrapper th,
+        .content-wrapper td {
+            font-family: 'Battambang', sans-serif !important;
+        }
+    </style>
 @endpush
 
 @section('content')
 
 
 
-{{-- HEADER --}}
-<section class="content-header mt-3">
-    <div class="container-fluid">
-        <h1>Student Management</h1>
-    </div>
-</section>
+    {{-- HEADER --}}
+    <section class="content-header mt-3">
+        <div class="container-fluid">
+            <h1>Student Management</h1>
+        </div>
+    </section>
 
-{{-- SEARCH --}}
+    {{-- SEARCH --}}
 
-<div class="col-12">
     <div class="col-12">
-        <div class="card shadow-sm">
-            <div class="card-body">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="GET" action="{{ route('student.index') }}">
+                        <div class="input-group">
+                            {{-- CLEAR --}}
+                            <a href="{{ route('student.index') }}" class="btn btn-warning">
+                                <i class="fas fa-eraser"></i>
+                            </a>
 
-                <form method="GET" action="{{ route('student.search') }}">
+                            {{-- SEARCH INPUT --}}
+                            <input type="text" name="search" value="{{ request('search') }}"
+                                class="form-control form-control-lg" placeholder="Search by name / class / phone / email">
 
-                    <div class="input-group">
+                            {{-- KEEP PER PAGE --}}
+                            <input type="hidden" name="per_page" value="{{ request('per_page') }}">
 
-                        {{-- CLEAR --}}
-                        <a href="{{ route('student.index') }}" class="btn btn-warning">
-                            <i class="fas fa-eraser"></i>
-                        </a>
+                            {{-- BUTTON --}}
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
 
-                        {{-- SEARCH INPUT --}}
-                        <input type="text" name="search" value="{{ request('search') }}"
-                            class="form-control form-control-lg" placeholder="Search by name / class / phone / email">
+                        </div>
 
-                        {{-- KEEP PER PAGE --}}
-                        <input type="hidden" name="per_page" value="{{ request('per_page') }}">
+                       </form>
 
-                        {{-- BUTTON --}}
-                        <button class="btn btn-primary" type="submit">
-                            <i class="fas fa-search"></i>
-                        </button>
-
-                    </div>
-
-                {{-- </form> --}}
-
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<div class="col-12">
+    <div class="col-12">
 
-    {{-- ================= TABLE CARD ================= --}}
-    <div class="card shadow-sm border-0">
+        {{-- ================= TABLE CARD ================= --}}
+        <div class="card shadow-sm border-0">
 
-        {{-- HEADER --}}
-        <div class="card-header bg-white">
+            {{-- HEADER --}}
+            <div class="card-header bg-white">
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
 
-                {{-- LEFT: TITLE + ADD --}}
-                <div class="d-flex align-items-center mb-2 mb-md-0">
-                    <h5 class="mb-0 me-2">Student List</h5>
+                    {{-- LEFT: TITLE + ADD --}}
+                    <div class="d-flex align-items-center mb-2 mb-md-0">
+                        <h5 class="mb-0 me-2">Student List</h5>
 
-                    <a href="{{ route('student.create') }}" class="ml-2">
-                        <button type="button" class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus"></i> Add Student
-                        </button>
-                    </a>
-                </div>
-                {{-- <form method="GET" action="{{ route('student.index') }}"> --}}
-                    <div class="card shadow-sm">
-                        <div class="card-body">
+                        <a href="{{ route('student.create') }}" class="ml-2">
+                            <button type="button" class="btn btn-primary btn-sm">
+                                <i class="fas fa-plus"></i> Add Student
+                            </button>
+                        </a>
+                    </div>
+                    <form method="GET" action="{{ route('student.index') }}">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
 
-                            <div class="row g-2 align-items-center">
+                                <div class="row g-2 align-items-center">
 
-                                {{-- SEARCH --}}
-                                <div class="col-md-4">
-                                    <div class="input-group">
-                                        <a href="{{ route('student.index') }}" class="btn btn-warning">
-                                            <i class="fas fa-eraser"></i>
-                                        </a>
+                                    {{-- SEARCH --}}
+                                    <div class="col-md-4">
+                                        <div class="input-group">
+                                            <a href="{{ route('student.index') }}" class="btn btn-warning">
+                                                <i class="fas fa-eraser"></i>
+                                            </a>
 
-                                        <input type="text" id="searchInput" name="search"
-                                            value="{{ request('search') }}" class="form-control"
-                                            placeholder="Search student...">
+                                            <input type="text" id="searchInput" name="search"
+                                                value="{{ request('search') }}" class="form-control"
+                                                placeholder="Search student...">
 
-                                        <button class="btn btn-primary" type="submit">
-                                            <i class="fas fa-search"></i>
-                                        </button>
+                                            <button class="btn btn-primary" type="submit">
+                                                <i class="fas fa-search"></i>
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
 
-                                {{-- CLASS --}}
-                                {{-- <div class="col-md-2">
-                                    <select name="class_id" class="form-control" onchange="this.form.submit()">
-                                        <option value="">All Classes</option>
-                                        @foreach ($classes as $class)
-                                        <option value="{{ $class->id }}" {{ request('class_id')==$class->id ? 'selected'
-                                            : '' }}>
-                                            {{ $class->class_name }}
-                                        </option>
-                                        @endforeach
-                                    </select>
-                                </div> --}}
+                                    {{-- CLASS --}}
+                                    <div class="col-md-2">
+                                        <select name="class_id" class="form-control" onchange="this.form.submit()">
+                                            <option value="">All Classes</option>
+                                            @foreach ($classes as $class)
+                                                <option value="{{ $class->id }}"
+                                                    {{ request('class_id') == $class->id ? 'selected' : '' }}>
+                                                    {{ $class->class_name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
 
-                                {{-- GENDER --}}
-                                <div class="col-md-2">
-                                    <select name="gender" class="form-control" onchange="this.form.submit()">
-                                        <option value="">All Gender</option>
-                                        <option value="Male" {{ request('gender')=='Male' ? 'selected' : '' }}>Male
-                                        </option>
-                                        <option value="Female" {{ request('gender')=='Female' ? 'selected' : '' }}>
-                                            Female</option>
-                                    </select>
-                                </div>
+                                    {{-- GENDER --}}
+                                    <div class="col-md-2">
+                                        <select name="gender" class="form-control" onchange="this.form.submit()">
+                                            <option value="">All Gender</option>
+                                            <option value="Male" {{ request('gender') == 'Male' ? 'selected' : '' }}>Male
+                                            </option>
+                                            <option value="Female" {{ request('gender') == 'Female' ? 'selected' : '' }}>
+                                                Female</option>
+                                        </select>
+                                    </div>
 
-                                {{-- PER PAGE --}}
-                                <div class="col-md-2">
-                                    <select name="per_page" class="form-control" onchange="this.form.submit()">
-                                        <option value="5" {{ request('per_page')==5 ? 'selected' : '' }}>5</option>
-                                        <option value="10" {{ request('per_page')==10 ? 'selected' : '' }}>10</option>
-                                        <option value="20" {{ request('per_page')==20 ? 'selected' : '' }}>20</option>
-                                        <option value="50" {{ request('per_page')==50 ? 'selected' : '' }}>50</option>
-                                    </select>
-                                </div>
+                                    {{-- PER PAGE --}}
+                                    <div class="col-md-2">
+                                        <select name="per_page" class="form-control" onchange="this.form.submit()">
+                                            <option value="5" {{ request('per_page') == 5 ? 'selected' : '' }}>5
+                                            </option>
+                                            <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10
+                                            </option>
+                                            <option value="20" {{ request('per_page') == 20 ? 'selected' : '' }}>20
+                                            </option>
+                                            <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50
+                                            </option>
+                                        </select>
+                                    </div>
 
-                                {{-- TOTAL --}}
-                                <div class="col-md-2 text-end">
-                                    <span class="text-muted">
-                                        Total: {{ $students->total() }}
-                                    </span>
+                                    {{-- TOTAL --}}
+                                    <div class="col-md-2 text-end">
+                                        <span class="text-muted">
+                                            Total: {{ $students->total() }}
+                                        </span>
+                                    </div>
+
                                 </div>
 
                             </div>
-
                         </div>
-                    </div>
-                </form>
-            </div>
-
-        </div>
-
-        {{-- BODY --}}
-        <div class="card-body">
-
-            <div class="table-responsive">
-
-                <table class="table table-bordered table-hover align-middle">
-
-                    <thead class="table-light">
-                        <tr>
-                            <th class="text-center">No</th>
-                            <th>Student Info</th>
-                            <th>Class</th>
-                            <th>Gender</th>
-                            <th>Phone</th>
-                            <th>Email</th>
-                            <th class="text-center">Photo</th>
-                            <th class="text-center">Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        @forelse ($students as $key => $student)
-                        <tr>
-
-                            {{-- NO --}}
-                            <td class="text-center">
-                                {{ $students->firstItem() + $key }}
-                            </td>
-
-                            {{-- INFO --}}
-                            <td>
-                                <strong>{{ $student->name }}</strong>
-                                <div class="small text-muted">ID: {{ $student->student_code }}</div>
-                                <div class="small text-muted">DOB: {{ $student->dob }}</div>
-                            </td>
-
-                            {{-- CLASS --}}
-                            <td>{{ $student->class }}</td>
-
-                            {{-- GENDER --}}
-                            <td>{{ $student->gender }}</td>
-
-                            {{-- PHONE --}}
-                            <td>{{ $student->phone }}</td>
-
-                            {{-- EMAIL --}}
-                            <td>{{ $student->email }}</td>
-
-                            {{-- IMAGE --}}
-                            <td class="text-center">
-                                <img src="{{ $student->image ? asset('storage/' . $student->image) : asset('storage/students/default.png') }}"
-                                    class="img-thumbnail" style="height:45px;">
-                            </td>
-
-                            {{-- ACTION --}}
-                            <td class="text-center">
-
-                                <a href="{{ route('schedule.student.detail', $student->id) }}"
-                                    class="btn btn-info btn-sm">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-
-                                <a href="{{ route('student.edit', $student->id) }}" class="btn btn-primary btn-sm">
-                                    <i class="fas fa-edit"></i>
-                                </a>
-
-                                <form action="{{ route('student.destroy', $student->id) }}" method="POST"
-                                    class="d-inline" onsubmit="return confirm('Delete this student?')">
-
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button class="btn btn-danger btn-sm">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-
-                                </form>
-
-                            </td>
-
-                        </tr>
-
-                        @empty
-
-                        <tr>
-                            <td colspan="8" class="text-center text-muted">
-                                No students found
-                            </td>
-                        </tr>
-                        @endforelse
-
-                    </tbody>
-
-                </table>
+                    </form>
+                </div>
 
             </div>
 
-        </div>
+            {{-- BODY --}}
+            <div class="card-body">
 
-        {{-- PAGINATION --}}
-        <div class="card-footer d-flex justify-content-end">
-            {{ $students->appends(request()->all())->links('pagination::bootstrap-5') }}
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-center">No</th>
+                                <th>Student Info</th>
+                                <th>Class</th>
+                                <th>Gender</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th class="text-center">Photo</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @forelse ($students as $key => $student)
+                                <tr>
+
+                                    {{-- NO --}}
+                                    <td class="text-center">
+                                        {{ $students->firstItem() + $key }}
+                                    </td>
+
+                                    {{-- INFO --}}
+                                    <td>
+                                        <strong>{{ $student->name }}</strong>
+                                        <div class="small text-muted">ID: {{ $student->student_code }}</div>
+                                        <div class="small text-muted">DOB: {{ $student->dob }}</div>
+                                    </td>
+
+                                    {{-- CLASS --}}
+                                    <td>{{ $student->class }}</td>
+
+                                    {{-- GENDER --}}
+                                    <td>{{ $student->gender }}</td>
+
+                                    {{-- PHONE --}}
+                                    <td>{{ $student->phone }}</td>
+
+                                    {{-- EMAIL --}}
+                                    <td>{{ $student->email }}</td>
+
+                                    {{-- IMAGE --}}
+                                    <td class="text-center">
+                                        <img src="{{ $student->image ? asset('storage/' . $student->image) : asset('storage/students/default.png') }}"
+                                            class="img-thumbnail" style="height:45px;">
+                                    </td>
+
+                                    {{-- ACTION --}}
+                                    <td class="text-center">
+
+                                        <a href="{{ route('schedule.student.detail', $student->id) }}"
+                                            class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+
+                                        <a href="{{ route('student.edit', $student->id) }}" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+
+                                        <form action="{{ route('student.destroy', $student->id) }}" method="POST"
+                                            class="d-inline" onsubmit="return confirm('Delete this student?')">
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button class="btn btn-danger btn-sm">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            @empty
+
+                                <tr>
+                                    <td colspan="8" class="text-center text-muted">
+                                        No students found
+                                    </td>
+                                </tr>
+                            @endforelse
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            {{-- PAGINATION --}}
+            <div class="card-footer d-flex justify-content-end">
+                {{ $students->appends(request()->all())->links('pagination::bootstrap-5') }}
+            </div>
+
         </div>
 
     </div>
-
-</div>
 
 @endsection
 
 @push('scripts')
-<script>
-    $(document).ready(function () {
+    <script>
+        $(document).ready(function() {
 
-    // Loading effect
-    $('.btn-primary').on('click', function () {
-        $('#loading-overlay').addClass('active');
+            // Loading effect
+            $('.btn-primary').on('click', function() {
+                $('#loading-overlay').addClass('active');
 
-        setTimeout(() => {
-            $('#loading-overlay').removeClass('active');
-        }, 800);
-    });
+                setTimeout(() => {
+                    $('#loading-overlay').removeClass('active');
+                }, 800);
+            });
 
-    // Delete confirm (safe delegation)
-    $(document).on('click', '.btn-danger', function (e) {
-        e.preventDefault();
+            // Delete confirm (safe delegation)
+            $(document).on('click', '.btn-danger', function(e) {
+                e.preventDefault();
 
-        let link = $(this).attr('href');
+                let link = $(this).attr('href');
 
-        Swal.fire({
-            title: 'Delete this student?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Yes, delete'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                window.location.href = link;
+                Swal.fire({
+                    title: 'Delete this student?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, delete'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = link;
+                    }
+                });
+            });
+
+            // Focus search input after search
+            let searchValue = "{{ request('search') }}";
+
+            if (searchValue !== "") {
+                let input = document.getElementById("searchInput");
+
+                if (input) {
+                    input.focus();
+                    input.setSelectionRange(input.value.length, input.value.length);
+                }
             }
+
         });
-    });
-
-    // Focus search input after search
-    let searchValue = "{{ request('search') }}";
-
-    if (searchValue !== "") {
-        let input = document.getElementById("searchInput");
-
-        if (input) {
-            input.focus();
-            input.setSelectionRange(input.value.length, input.value.length);
-        }
-    }
-
-});
-</script>
+    </script>
 @endpush

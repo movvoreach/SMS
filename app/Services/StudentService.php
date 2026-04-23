@@ -12,16 +12,36 @@ class StudentService
 
     public function __construct()
     {
-        $this->userService = new UserService();
+        $this->userService = new UserService;
     }
-    public function getAllStudents()
+
+    public function getAllStudents($request)
     {
-        return Student::paginate(6);
+        $query = Student::query();
+
+        if ($request->search) {
+            $query->where(function ($q) use ($request) {
+                $q->where('name', 'like', "%{$request->search}%")
+                    ->orWhere('student_code', 'like', "%{$request->search}%")
+                    ->orWhere('phone', 'like', "%{$request->search}%")
+                    ->orWhere('email', 'like', "%{$request->search}%");
+            });
+        }
+
+        if ($request->class_id) {
+            $query->where('class_id', $request->class_id);
+        }
+
+        if ($request->gender) {
+            $query->where('gender', $request->gender);
+        }
+
+        $perPage = $request->per_page ?? 10;
+
+        return $query->orderBy('id', 'desc')
+            ->paginate($perPage);
     }
-    public function create()
-    {
-        return view('Student.create');
-    }
+
     public function store(array $data)
     {
         // Upload image
@@ -35,23 +55,25 @@ class StudentService
 
         // Create student
         $student = Student::create([
-            'user_id'      => $user->id,
+            'user_id' => $user->id,
             'student_code' => $data['student_code'],
-            'name'         => $data['name'],
-            'gender'       => $data['gender'],
-            'dob'          => $data['dob'],
-            'class'        => $data['class'],
-            'phone'        => $data['phone'],
-            'email'        => $data['email'],
-            'image'        => $imagePath,
+            'name' => $data['name'],
+            'gender' => $data['gender'],
+            'dob' => $data['dob'],
+            'class' => $data['class'],
+            'phone' => $data['phone'],
+            'email' => $data['email'],
+            'image' => $imagePath,
         ]);
 
         return $student;
     }
+
     public function edit(Student $student)
     {
         return view('Student.edit', compact('student'));
     }
+
     public function update($student, array $data)
     {
         $imagePath = $student->image;
@@ -67,28 +89,30 @@ class StudentService
 
         $student->update([
             'student_code' => $data['student_code'],
-            'name'         => $data['name'],
-            'gender'       => $data['gender'],
-            'dob'          => $data['dob'],
-            'class'        => $data['class'],
-            'phone'        => $data['phone'],
-            'email'        => $data['email'],
-            'image'        => $imagePath,
+            'name' => $data['name'],
+            'gender' => $data['gender'],
+            'dob' => $data['dob'],
+            'class' => $data['class'],
+            'phone' => $data['phone'],
+            'email' => $data['email'],
+            'image' => $imagePath,
         ]);
 
         if ($student->user) {
             $student->user->update([
-                'name'  => $data['name'],
+                'name' => $data['name'],
                 'email' => $data['email'] ?? $student->user->email,
             ]);
         }
 
         return $student;
     }
+
     public function show()
     {
         return view('Student.show');
     }
+
     public function delete(Student $student)
     {
         if ($student->image) {
@@ -103,36 +127,7 @@ class StudentService
 
         return $student->delete();
     }
-    public function searchStudent($request)
-{
-    $query = Student::query();
 
-    // SEARCH
-    if ($request->search) {
-        $query->where(function ($q) use ($request) {
-            $q->where('name', 'like', "%{$request->search}%")
-              ->orWhere('student_code', 'like', "%{$request->search}%")
-              ->orWhere('phone', 'like', "%{$request->search}%")
-              ->orWhere('email', 'like', "%{$request->search}%");
-        });
-    }
-
-
-    if ($request->class_id) {
-        $query->where('class', $request->class_id);
-    }
-
-    // GENDER FILTER
-    if ($request->gender) {
-        $query->where('gender', $request->gender);
-    }
-
-    $perPage = $request->per_page ?? 10;
-
-    return $query->orderBy('id', 'desc')
-        ->paginate($perPage)
-        ->appends($request->all());
-}
     public function showStudentDetail(Student $student)
     {
         $student->load('schedules.class', 'schedules.teacher');

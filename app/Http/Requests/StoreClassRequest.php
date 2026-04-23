@@ -12,7 +12,7 @@ class StoreClassRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,9 @@ class StoreClassRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
-        ];
+        'class_name' => 'required|string|max:255',
+        'table'      => 'required|string|max:255',
+        'status'     => 'required|in:active,inactive',
+    ];
     }
 }

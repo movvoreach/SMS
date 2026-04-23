@@ -2,38 +2,35 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreClassRequest;
 use App\Models\Classroom;
+use App\Services\ClassService;
 use Illuminate\Http\Request;
 
 class ClassController extends Controller
 {
-    // 📋 Show all classes
+    protected $classService;
+
+    public function __construct(ClassService $classService)
+    {
+        $this->classService = $classService;
+    }
+
     public function index()
     {
         $classes = Classroom::latest()->paginate(10);
+
         return view('Class.index', compact('classes'));
     }
 
-    // ➕ Show create form
     public function create()
     {
         return view('Class.create');
     }
 
-    // 💾 Store new class
-    public function store(Request $request)
+    public function store(StoreClassRequest $request)
     {
-        $request->validate([
-            'class_name' => 'required|string|max:255',
-            'table' => 'required|string|max:255',
-            'status' => 'required|in:active,inactive',
-        ]);
-
-        Classroom::create([
-            'class_name' => $request->class_name,
-            'table' => $request->table,
-            'status' => $request->status,
-        ]);
+        $this->classService->store($request->validated());
 
         return redirect()->route('classes.index')
             ->with('success', 'Class created successfully!');
@@ -43,6 +40,7 @@ class ClassController extends Controller
     public function edit($id)
     {
         $class = Classroom::findOrFail($id);
+
         return view('Class.edit', compact('class'));
     }
 
@@ -80,6 +78,7 @@ class ClassController extends Controller
     public function show($id)
     {
         $class = Classroom::findOrFail($id);
+
         return view('Class.show', compact('class'));
     }
 }
